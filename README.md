@@ -146,6 +146,59 @@ Authorization: Bearer <token>
 
 ---
 
+## 📸 API Testing Screenshots
+
+All endpoints were tested using Postman. Screenshots below confirm each response.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### ✅ Register — Success
+**`POST /register`** → Status `201 Created`
+
+A new user is registered with the password hashed via `bcrypt` before being stored.
+
+<img src="screenshots/register-success.png" alt="Register Success" width="100%">
+
+</td>
+<td width="50%" valign="top">
+
+### ✅ Login — Success
+**`POST /login`** → Status `200 OK`
+
+Valid credentials return a signed JWT, used to authenticate future requests.
+
+<img src="screenshots/login-success.png" alt="Login Success" width="100%">
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🔓 Protected Route — Authorized
+**`GET /profile`** → Status `200 OK`
+
+Request sent with a valid `Authorization: Bearer <token>` header returns the protected data.
+
+<img src="screenshots/profile-authorized.png" alt="Profile Authorized" width="100%">
+
+</td>
+<td width="50%" valign="top">
+
+### 🔒 Protected Route — Unauthorized
+**`GET /profile`** → Status `401 Unauthorized`
+
+Request sent with no token is correctly rejected with an honest error message.
+
+<img src="screenshots/profile-unauthorized.png" alt="Profile Unauthorized" width="100%">
+
+</td>
+</tr>
+</table>
+
+---
+
 ## 🧪 Testing
 
 Endpoints were manually tested using Postman:
