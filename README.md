@@ -2,16 +2,12 @@
 
 # 🔐 FlyRank Auth Assignment
 
-### Secure User Authentication System — Register, Login & Protected Routes
+**Secure User Authentication System — Register, Login & Protected Routes**
 
-[![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
-[![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)](https://jwt.io/)
-[![bcrypt](https://img.shields.io/badge/bcrypt-4B8BBE?style=for-the-badge&logo=letsencrypt&logoColor=white)](https://www.npmjs.com/package/bcrypt)
-
-[![Status](https://img.shields.io/badge/Status-Complete-brightgreen?style=flat-square)]()
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)]()
-[![Track](https://img.shields.io/badge/FlyRank-Backend%20AI%20Engineering-0f9d58?style=flat-square)]()
+![Node.js](https://img.shields.io/badge/Node.js-43853D?style=flat-square&logo=node.js&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=flat-square&logo=express&logoColor=white)
+![JWT](https://img.shields.io/badge/Auth-JWT-black?style=flat-square)
+![bcrypt](https://img.shields.io/badge/Password%20Hashing-bcrypt-blue?style=flat-square)
 
 </div>
 
@@ -19,39 +15,34 @@
 
 ## 📖 Overview
 
-This project implements **real, production-style authentication** for a backend service. Users can **register** with a hashed password, **log in** to receive a **JWT (JSON Web Token)**, and access a **protected route** that only responds to authenticated users — with honest **401** and **403** error responses.
+This project implements authentication for a backend service. Users can **register** with a hashed password, **log in** to receive a **JWT (JSON Web Token)**, and access a **protected route** that only responds to authenticated users — returning proper **401** and **403** responses when access is denied.
 
-This assignment demonstrates the foundational concept behind every real backend system: **the server knowing who is calling it.**
+Built as part of the **FlyRank AI Internship — Backend AI Engineering Track (Week 4)**.
 
 ---
 
 ## ✨ Features
 
-| Feature | Description |
-|---|---|
-| 🔑 **User Registration** | Passwords are never stored in plain text — hashed using `bcrypt` before saving |
-| 🔓 **User Login** | Verifies credentials and issues a signed **JWT** valid for 1 hour |
-| 🛡️ **Protected Route** | `/profile` only responds to requests carrying a valid token |
-| 🚫 **Honest Error Handling** | Returns proper `401 Unauthorized` (no token) and `403 Forbidden` (invalid/expired token) |
-| ✅ **Input Validation** | Rejects empty or malformed requests before processing |
-| 🧯 **Error Safety** | All routes wrapped in `try/catch` to prevent server crashes |
+- **User Registration** — passwords are hashed with `bcrypt` before being stored (never saved in plain text)
+- **User Login** — verifies credentials and issues a signed JWT, valid for 1 hour
+- **Protected Route** (`/profile`) — only responds to requests carrying a valid token
+- **Input Validation** — rejects requests with missing email/password
+- **Error Handling** — all routes wrapped in `try/catch` to avoid server crashes
+- **Honest status codes**:
+  - `401 Unauthorized` → no token provided
+  - `403 Forbidden` → token present but invalid or expired
 
 ---
 
 ## 🛠️ Tech Stack
 
-<div align="center">
-
 | Layer | Technology |
 |---|---|
-| **Runtime** | Node.js |
-| **Framework** | Express.js |
-| **Password Security** | bcrypt |
-| **Authentication** | JSON Web Tokens (JWT) |
-| **Config Management** | dotenv |
-| **Testing Tool** | Postman |
-
-</div>
+| Runtime | Node.js |
+| Framework | Express.js |
+| Password Hashing | bcrypt |
+| Authentication | JSON Web Tokens (jsonwebtoken) |
+| Config Management | dotenv |
 
 ---
 
@@ -59,39 +50,38 @@ This assignment demonstrates the foundational concept behind every real backend 
 
 ```
 auth-project/
-├── server.js          # Main application — routes, middleware, server logic
-├── package.json        # Project metadata & dependencies
-├── package-lock.json    # Dependency lock file
-├── .gitignore          # Excludes node_modules & .env from version control
-└── .env                # Environment variables (NOT committed — see below)
+├── server.js           # Routes, middleware, and server logic
+├── package.json         # Project metadata & dependencies
+├── package-lock.json     # Dependency lock file
+├── .gitignore           # Excludes node_modules and .env
+└── .env                 # Environment variables (not committed)
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## ⚙️ Setup & Installation
 
-### 1️⃣ Clone the repository
+**1. Clone the repository**
 ```bash
 git clone https://github.com/Numair-Iqbal/flyrank-auth-assignment.git
 cd flyrank-auth-assignment
 ```
 
-### 2️⃣ Install dependencies
+**2. Install dependencies**
 ```bash
 npm install
 ```
 
-### 3️⃣ Configure environment variables
-Create a `.env` file in the root directory:
+**3. Create a `.env` file** in the root directory:
 ```env
 JWT_SECRET=your_secret_key_here
 ```
 
-### 4️⃣ Run the server
+**4. Start the server**
 ```bash
 node server.js
 ```
-Server will start at:
+Server runs at:
 ```
 http://localhost:3000
 ```
@@ -101,9 +91,9 @@ http://localhost:3000
 ## 🔌 API Endpoints
 
 ### `POST /register`
-Registers a new user with a hashed password.
+Registers a new user.
 
-**Request Body**
+**Body**
 ```json
 {
   "email": "numair@gmail.com",
@@ -111,7 +101,7 @@ Registers a new user with a hashed password.
 }
 ```
 
-**Success Response — `201 Created`**
+**Response — `201 Created`**
 ```json
 { "message": "User registered successfully" }
 ```
@@ -121,7 +111,7 @@ Registers a new user with a hashed password.
 ### `POST /login`
 Authenticates a user and returns a JWT.
 
-**Request Body**
+**Body**
 ```json
 {
   "email": "numair@gmail.com",
@@ -129,71 +119,54 @@ Authenticates a user and returns a JWT.
 }
 ```
 
-**Success Response — `200 OK`**
+**Response — `200 OK`**
 ```json
 { "token": "eyJhbGciOiJIUzI1NiIs..." }
 ```
 
 ---
 
-### `GET /profile` 🔒 *Protected*
+### `GET /profile` (Protected)
 Returns data only for authenticated users.
 
-**Headers**
+**Header required**
 ```
-Authorization: Bearer <your_token_here>
+Authorization: Bearer <token>
 ```
 
-**Success Response — `200 OK`**
+**Response — `200 OK`**
 ```json
 { "message": "Welcome numair@gmail.com, this is protected data" }
 ```
 
-**Failure Responses**
-
-| Scenario | Status | Response |
+| Case | Status | Response |
 |---|---|---|
-| No token provided | `401 Unauthorized` | `{ "message": "Login required — no token provided" }` |
-| Invalid / expired token | `403 Forbidden` | `{ "message": "Invalid or expired token" }` |
+| No token sent | `401` | `{ "message": "Login required — no token provided" }` |
+| Invalid/expired token | `403` | `{ "message": "Invalid or expired token" }` |
 
 ---
 
 ## 🧪 Testing
 
-All endpoints were manually tested using **Postman**, covering:
-
-- ✅ Successful registration
-- ✅ Successful login with valid credentials
-- ✅ Access to `/profile` with a valid token
-- ✅ Rejected access to `/profile` without a token (`401`)
-- ✅ Rejected access to `/profile` with an invalid token (`403`)
+Endpoints were manually tested using Postman:
+- Register a new user
+- Login with correct credentials
+- Access `/profile` with a valid token
+- Access `/profile` without a token (confirms `401`)
 
 ---
 
 ## 🔒 Security Notes
 
-- Passwords are **hashed with bcrypt** — plain text passwords are never stored.
-- JWT tokens **expire after 1 hour** to limit exposure if leaked.
-- `.env` file (containing the JWT secret) is **excluded via `.gitignore`** and never pushed to version control.
+- Passwords are hashed using `bcrypt` — never stored as plain text.
+- JWTs expire after 1 hour.
+- `.env` (containing the JWT secret) is excluded from version control via `.gitignore`.
 
 ---
 
 ## 👤 Author
 
-<div align="center">
-
 **Numair Iqbal**
-Backend & AI Engineering Intern @ FlyRank AI | BS Computer Science @ University of Layyah
+Backend & AI Engineering Intern @ FlyRank AI · BS Computer Science @ University of Layyah
 
-[![GitHub](https://img.shields.io/badge/GitHub-Numair--Iqbal-181717?style=flat-square&logo=github)](https://github.com/Numair-Iqbal)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin)](https://linkedin.com/in/numair-iqbal)
-
-</div>
-
----
-
-<div align="center">
-
-*Built as part of the FlyRank AI Internship — Backend AI Engineering Track (Week 4)*
-
-</div>
+[GitHub](https://github.com/Numair-Iqbal) · [LinkedIn](https://linkedin.com/in/numair-iqbal)
